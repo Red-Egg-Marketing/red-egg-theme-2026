@@ -70,7 +70,8 @@ function red_egg_enqueue_block_editor_assets() {
         'red-egg-editor-blocks',
         'redEggEditor',
         [
-            'iconsUrl'    => get_template_directory_uri() . '/support/assets/icons.json',
+            'iconsUrl'    => get_template_directory_uri() . '/support/assets/icons.json?ver='
+                . filemtime( get_template_directory() . '/support/assets/icons.json' ),
             'themeUri'    => get_template_directory_uri(),
             'imageSizes'  => $re_image_sizes,
         ]

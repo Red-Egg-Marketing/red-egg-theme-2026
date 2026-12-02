@@ -120,14 +120,6 @@ function red_egg_theme_scripts() {
         null
     );
 
-    // Font Awesome Pro Kit
-    wp_enqueue_script(
-        'red-egg-font-awesome',
-        'https://kit.fontawesome.com/9524d9c097.js',
-        [],
-        false
-    );
-
     // Swiper CSS (CDN)
     wp_enqueue_style(
         'swiper-css',
@@ -278,14 +270,6 @@ function red_egg_editor_fonts() {
         file_exists( $editor_css ) ? filemtime( $editor_css ) : false
     );
 
-    // Font Awesome Pro Kit (editor)
-    wp_enqueue_script(
-        'red-egg-font-awesome-editor',
-        'https://kit.fontawesome.com/9524d9c097.js',
-        [],
-        false
-    );
-
     // Swiper for editor preview (case studies slider)
     wp_enqueue_style(
         'swiper-css-editor',
@@ -302,6 +286,57 @@ function red_egg_editor_fonts() {
     );
 }
 add_action( 'enqueue_block_editor_assets', 'red_egg_editor_fonts' );
+
+
+// ============================================
+//  Font Awesome Pro kit (wp-theme-kit: php/font-awesome.php)
+// ============================================
+
+/**
+ * Enqueue the kit on the front end, the editor chrome (where the picker's
+ * grid renders) and the editor canvas iframe (where blocks render). One
+ * handle, so WordPress loads it once per document.
+ */
+function red_egg_enqueue_font_awesome() {
+	wp_enqueue_script( 'red-egg-font-awesome', 'https://kit.fontawesome.com/9524d9c097.js', [], null, false );
+}
+
+add_action( 'wp_enqueue_scripts', 'red_egg_enqueue_font_awesome' );
+add_action( 'enqueue_block_editor_assets', 'red_egg_enqueue_font_awesome' );
+add_action( 'enqueue_block_assets', 'red_egg_enqueue_font_awesome' );
+
+/**
+ * Font Awesome's recommended crossorigin attribute on the kit tag.
+ *
+ * @param string $tag    The script tag.
+ * @param string $handle Script handle.
+ * @return string
+ */
+function red_egg_font_awesome_crossorigin( $tag, $handle ) {
+	if ( 'red-egg-font-awesome' !== $handle ) {
+		return $tag;
+	}
+
+	return str_replace( ' src=', ' crossorigin="anonymous" src=', $tag );
+}
+
+add_filter( 'script_loader_tag', 'red_egg_font_awesome_crossorigin', 10, 2 );
+
+/**
+ * Keep WP Rocket from delaying the kit; delayed, every icon stays blank until
+ * the visitor's first scroll or click. Harmless on sites without WP Rocket.
+ *
+ * @param array $exclusions Patterns WP Rocket leaves undelayed.
+ * @return array
+ */
+function red_egg_rocket_delay_js_exclusions( $exclusions ) {
+	$exclusions[] = 'kit.fontawesome.com';
+	$exclusions[] = 'ka-p.fontawesome.com';
+
+	return $exclusions;
+}
+
+add_filter( 'rocket_delay_js_exclusions', 'red_egg_rocket_delay_js_exclusions' );
 
 
 // ============================================
