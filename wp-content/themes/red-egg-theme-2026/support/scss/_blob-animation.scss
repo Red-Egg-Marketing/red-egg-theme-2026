@@ -72,6 +72,29 @@
     }
 }
 
+// ---- Keep blobs out of the section above ----
+// GSAP drifts each blob up to 200px vertically (js/blob-animation.js),
+// so a blob near a section's edge used to float over the section
+// above. inc/blob-stacking.php adds these classes automatically to
+// every top-level block holding a blob and the blocks either side:
+//
+//      previous   .blob-neighbor   z 2   ← covers upward bleed
+//      ╭─blob─╮   .blob-section    z 1   ← own stacking context: blob
+//      next       .blob-neighbor   z 2     above its bg, below content
+//
+// Opaque neighbours hide the bleed at their colour edge; transparent
+// ones let the blob show through behind their content.
+// No per-block z-index needed.
+.blob-section {
+    position: relative;
+    z-index: 1;
+}
+
+.blob-neighbor {
+    position: relative;
+    z-index: 2;
+}
+
 // ---- Double-blob arrangement (position option "double") ----
 // A large blob center-right + a smaller one lower-left.
 .blob-decoration--double-b {

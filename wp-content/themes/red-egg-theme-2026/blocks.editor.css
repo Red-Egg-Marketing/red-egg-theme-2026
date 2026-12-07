@@ -10962,6 +10962,16 @@ img.device-frame__device {
   z-index: 1;
 }
 
+.blob-section {
+  position: relative;
+  z-index: 1;
+}
+
+.blob-neighbor {
+  position: relative;
+  z-index: 2;
+}
+
 .blob-decoration--double-b {
   width: 42%;
   max-width: 480px;

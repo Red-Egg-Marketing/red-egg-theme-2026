@@ -16,7 +16,7 @@ while ( have_posts() ) :
     ?>
 
     <main id="primary" class="site-main">
-        <article id="post-<?php the_ID(); ?>" <?php post_class( 'single-post' ); ?>>
+        <article id="post-<?php the_ID(); ?>" <?php post_class( [ 'single-post', 'blob-neighbor' ] ); ?>>
             <header class="entry-header">
                     <div class="wrapper">
                         <p class="entry-date"><?php echo esc_html( get_the_date() ); ?></p>

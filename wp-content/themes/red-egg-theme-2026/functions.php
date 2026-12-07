@@ -414,6 +414,11 @@ require get_template_directory() . '/inc/template-functions.php';
 require get_template_directory() . '/inc/single-post.php';
 
 /**
+ * Blob stacking order (classes around blob sections)
+ */
+require get_template_directory() . '/inc/blob-stacking.php';
+
+/**
  * Mega Menu Nav Walker
  */
 require get_template_directory() . '/inc/nav-walker.php';

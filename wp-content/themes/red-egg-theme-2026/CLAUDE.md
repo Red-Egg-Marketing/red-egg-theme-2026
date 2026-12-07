@@ -260,6 +260,13 @@ The blob bleeds outside its block by design (`overflow: visible`); do NOT try to
 fix a straight edge with `overflow: hidden` on an ancestor — that clips the blob
 into a rectangle AND (on a `position: sticky` ancestor chain) breaks stickiness.
 
+Stacking between sections is automatic: `inc/blob-stacking.php` adds
+`.blob-section` (z 1) to any top-level block holding a blob and
+`.blob-neighbor` (z 2) to the blocks either side, so a drifting blob never
+paints over the section above. Don't fix blob overlap with per-block z-index.
+Blocks that need their own stacking (sticky nav) are listed in
+`red_egg_blob_stacking_skip()`.
+
 ## Editor Layout Overrides — Tech Debt (TODO)
 
 Several blocks whose InnerBlocks lay out in a grid/flex (`feature-cards`,
