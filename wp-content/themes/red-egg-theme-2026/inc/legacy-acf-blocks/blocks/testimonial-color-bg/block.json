@@ -1,0 +1,18 @@
+{
+    "name": "acf/testimonial-color-bg",
+    "title": "Red Egg Color Testimonial (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "testimonial"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "testimonial-color-bg.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

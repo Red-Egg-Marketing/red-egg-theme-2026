@@ -1,0 +1,19 @@
+{
+    "name": "acf/full-image",
+    "title": "Full Image (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "image",
+        "full-image"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "full-image.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

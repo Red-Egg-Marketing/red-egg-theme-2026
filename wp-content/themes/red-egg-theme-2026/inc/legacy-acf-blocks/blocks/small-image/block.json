@@ -1,0 +1,19 @@
+{
+    "name": "acf/small-image",
+    "title": "Small Image (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "image",
+        "small"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "small-image.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

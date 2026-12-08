@@ -1,0 +1,18 @@
+{
+    "name": "acf/flexible-bullet-list",
+    "title": "Flexible Bullet List (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "List"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "flexible-bullet-list.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

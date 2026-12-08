@@ -1,0 +1,19 @@
+{
+    "name": "acf/medium-image",
+    "title": "Medium Image (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "image",
+        "medium"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "medium-image.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

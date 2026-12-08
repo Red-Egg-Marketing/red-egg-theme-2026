@@ -1,0 +1,19 @@
+{
+    "name": "acf/hashtag-anchor-link-section",
+    "title": "Hashtag Anchor Link Section (deprecated)",
+    "description": "old hashtag anchor link section",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "List",
+        "hashtags"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "hashtag-anchor-link-section.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

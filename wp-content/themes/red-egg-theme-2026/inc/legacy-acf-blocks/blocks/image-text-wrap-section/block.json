@@ -1,0 +1,19 @@
+{
+    "name": "acf/image-text-wrap-section",
+    "title": "Image Text Wrap Section (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "image",
+        "section"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "image-text-wrap-section.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

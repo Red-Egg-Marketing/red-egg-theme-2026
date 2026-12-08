@@ -1,0 +1,289 @@
+// ========================================
+//  Legacy ACF Blocks (red-egg-2022)
+//  PHP: inc/legacy-acf-blocks/
+//
+//  Compat-only styles for old acf/* blocks that still
+//  live in older posts. Maps the 2022 markup onto the
+//  2026 look rather than recreating the old design:
+//
+//    quotes / testimonials  →  core quote style
+//    takeaway / pro tip     →  Callout block look
+//    images / gif           →  core image style
+//    lists                  →  content lists
+//
+//  ACF renders these with no block wrapper, so the
+//  template's root element lands directly in
+//  .entry-content — selectors below key off that.
+// ========================================
+
+.entry-content {
+
+    // ---- Readable column (same cap as _content.scss) ----
+    > .block-quote-section,
+    > .block-quote-alt-section,
+    > .blog-bullet-list-section,
+    > .blog-flexible-bullet-list-section,
+    > .img-container,
+    > .medium-image-section,
+    > .takeaway-block-section,
+    > .pro-tip-block-section,
+    > .testimonial-service,
+    > .wp-block-buttons:has(.is-style-solid-red-arrow) {
+        max-width: 970px;
+        margin-left: auto;
+        margin-right: auto;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+        position: relative;
+        z-index: 2;
+    }
+
+    // ---- Quotes + testimonials ----
+    > .block-quote-section,
+    > .block-quote-alt-section,
+    > .testimonial-service {
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+
+        blockquote {
+            margin: 0;
+            padding: 1.25rem 0 1.25rem 2rem;
+            border-left: 4px solid $red;
+            font-family: $font-head;
+            font-weight: 500;
+            color: $gray;
+            font-size: 1rem;
+            line-height: 1.875rem;
+            @media screen and (min-width: $small-width) {
+                font-size: 1.375rem;
+                line-height: 2.125rem;
+            }
+
+            p {
+                margin-bottom: 0.75rem;
+                font: inherit;
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        figcaption {
+            padding-left: 2.25rem;
+        }
+
+        cite {
+            display: block;
+            margin-top: 0.5rem;
+            font-family: $font-body;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 0.9375rem;
+            color: rgba($gray, 0.7);
+
+            a {
+                color: inherit;
+            }
+        }
+    }
+
+    // Grey testimonial used old Bootstrap break-out wrappers.
+    > .testimonial-service {
+        .container-fluid,
+        .container {
+            padding: 0;
+            max-width: none;
+        }
+    }
+
+    // ---- Takeaway + Pro Tip (Callout look) ----
+    > .takeaway-block-section,
+    > .pro-tip-block-section {
+        margin-top: 2.5rem;
+        margin-bottom: 2.5rem;
+
+        .col-inner {
+            padding: 1.5rem 1.75rem;
+            background-color: $eggshell;
+            border-top: 4px solid $orange;
+            border-bottom-left-radius: $default-border-radius;
+            border-bottom-right-radius: $default-border-radius;
+            @media screen and (min-width: $small-width) {
+                padding: 1.75rem 2.25rem;
+            }
+        }
+
+        h4 {
+            margin-top: 0;
+            margin-bottom: 0.5rem;
+            font-family: $font-head;
+            font-weight: 700;
+            font-size: 0.9rem;
+            line-height: 1.3rem;
+            letter-spacing: 0.0625rem;
+            text-transform: uppercase;
+            color: $red;
+            @media screen and (min-width: $small-width) {
+                font-size: 1.175rem;
+            }
+        }
+
+        .lead,
+        p {
+            margin-bottom: 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 1rem;
+            color: $red;
+            font-family: $font-head;
+            font-weight: 500;
+        }
+    }
+
+    > .pro-tip-block-section {
+        .pro-tip-block-icon {
+            display: block;
+            margin-bottom: 0.75rem;
+            font-size: 1.375rem;
+            color: $red;
+        }
+    }
+
+    // ---- Images (full / small / medium / gif / text wrap) ----
+    > .img-container,
+    > .medium-image-section {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+            border-radius: $default-border-radius;
+        }
+
+        .small-image {
+            max-width: 400px;
+        }
+
+        .medium-image {
+            max-width: 640px;
+        }
+
+        .image-caption {
+            margin-top: 0.75rem;
+            text-align: center;
+            font-size: 0.9375rem;
+            line-height: 1.5rem;
+            color: rgba($gray, 0.7);
+        }
+    }
+
+    // Text wrap: image floats beside its body copy from tablet up.
+    > .img-container.float-left,
+    > .img-container.float-right {
+        &::after {
+            content: '';
+            display: table;
+            clear: both;
+        }
+
+        img {
+            margin-bottom: 1rem;
+            @media screen and (min-width: $small-width) {
+                max-width: 45%;
+                margin-bottom: 1rem;
+            }
+        }
+    }
+
+    > .img-container.float-left img {
+        @media screen and (min-width: $small-width) {
+            float: left;
+            margin-right: 2rem;
+        }
+    }
+
+    > .img-container.float-right img {
+        @media screen and (min-width: $small-width) {
+            float: right;
+            margin-left: 2rem;
+        }
+    }
+
+    // ---- Lists ----
+    > .blog-bullet-list-section,
+    > .blog-flexible-bullet-list-section {
+        margin-bottom: 1.25rem;
+
+        > ul,
+        > ol {
+            margin: 0;
+            padding: 0 0 0 1.25rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+            padding-left: 0.35rem;
+        }
+
+        ol ol {
+            margin: 0.5rem 0 0.5rem 1.25rem;
+            list-style: lower-alpha;
+        }
+    }
+
+    // Egg-icon bullets: icon + text side by side, no native marker.
+    > .blog-bullet-list-section {
+        > ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .list-item-wrap {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding-left: 0;
+        }
+
+        .bullet-icon {
+            color: $red;
+            line-height: inherit;
+        }
+    }
+
+    > .blog-flexible-bullet-list-section {
+        > ol {
+            list-style: decimal;
+
+            > li::marker {
+                color: $red;
+                font-weight: 700;
+                font-family: $font-head;
+            }
+        }
+
+        // "plain" type: no numbers on the top level.
+        > ol:has(.main-bullet-item-wrap.plain) {
+            list-style: disc;
+
+            > li::marker {
+                color: $gray;
+            }
+        }
+    }
+
+    // ---- Arrow CTA button → red outline style ----
+    > .wp-block-buttons:has(.is-style-solid-red-arrow) {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .wp-block-button.is-style-solid-red-arrow .wp-block-button__link {
+        @include outline-button-base( $red );
+    }
+}

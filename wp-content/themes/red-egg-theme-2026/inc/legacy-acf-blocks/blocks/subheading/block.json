@@ -1,0 +1,19 @@
+{
+    "name": "acf/subheading",
+    "title": "Subheading (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "heading",
+        "subheading"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "subheading.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

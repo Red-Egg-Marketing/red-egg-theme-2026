@@ -1,0 +1,19 @@
+{
+    "name": "acf/takeaway-section",
+    "title": "Red Egg Takeaway Block (deprecated)",
+    "description": "Blog takeaway block",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "takeaway",
+        "block"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "takeaway-section.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

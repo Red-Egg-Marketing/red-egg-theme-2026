@@ -84,6 +84,7 @@
 // ---- Blog Content Blocks ----
 @import '../blocks/callout/style-block';
 @import '../blocks/faq-accordion/style-block';
+@import 'legacy-acf-blocks'; // compat: old acf/* blocks from red-egg-2022
 @import 'blob-animation';
 @import 'reviews';
 @import 'backgrounds';

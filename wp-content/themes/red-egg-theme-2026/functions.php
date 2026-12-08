@@ -449,6 +449,11 @@ if ( function_exists( 'acf_add_options_page' ) ) {
 }
 
 /**
+ * Legacy ACF blocks from red-egg-2022 (compat only, hidden from inserter)
+ */
+require get_template_directory() . '/inc/legacy-acf-blocks/legacy-acf-blocks.php';
+
+/**
  * Gravity Forms Customizations
  */
 if ( class_exists( 'GFForms' ) ) {

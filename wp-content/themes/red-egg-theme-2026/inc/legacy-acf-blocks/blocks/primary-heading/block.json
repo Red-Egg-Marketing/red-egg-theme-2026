@@ -1,0 +1,19 @@
+{
+    "name": "acf/primary-heading",
+    "title": "Primary Heading (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "heading",
+        "primary"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "primary-heading.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

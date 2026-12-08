@@ -13346,6 +13346,298 @@ img.device-frame__device {
   overflow: visible;
 }
 
+.entry-content > .block-quote-section,
+.entry-content > .block-quote-alt-section,
+.entry-content > .blog-bullet-list-section,
+.entry-content > .blog-flexible-bullet-list-section,
+.entry-content > .img-container,
+.entry-content > .medium-image-section,
+.entry-content > .takeaway-block-section,
+.entry-content > .pro-tip-block-section,
+.entry-content > .testimonial-service,
+.entry-content > .wp-block-buttons:has(.is-style-solid-red-arrow) {
+  max-width: 970px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  position: relative;
+  z-index: 2;
+}
+.entry-content > .block-quote-section,
+.entry-content > .block-quote-alt-section,
+.entry-content > .testimonial-service {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.entry-content > .block-quote-section blockquote,
+.entry-content > .block-quote-alt-section blockquote,
+.entry-content > .testimonial-service blockquote {
+  margin: 0;
+  padding: 1.25rem 0 1.25rem 2rem;
+  border-left: 4px solid #DC2035;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  color: #424042;
+  font-size: 1rem;
+  line-height: 1.875rem;
+}
+@media screen and (min-width: 768px) {
+  .entry-content > .block-quote-section blockquote,
+  .entry-content > .block-quote-alt-section blockquote,
+  .entry-content > .testimonial-service blockquote {
+    font-size: 1.375rem;
+    line-height: 2.125rem;
+  }
+}
+.entry-content > .block-quote-section blockquote p,
+.entry-content > .block-quote-alt-section blockquote p,
+.entry-content > .testimonial-service blockquote p {
+  margin-bottom: 0.75rem;
+  font: inherit;
+}
+.entry-content > .block-quote-section blockquote p:last-child,
+.entry-content > .block-quote-alt-section blockquote p:last-child,
+.entry-content > .testimonial-service blockquote p:last-child {
+  margin-bottom: 0;
+}
+.entry-content > .block-quote-section figcaption,
+.entry-content > .block-quote-alt-section figcaption,
+.entry-content > .testimonial-service figcaption {
+  padding-left: 2.25rem;
+}
+.entry-content > .block-quote-section cite,
+.entry-content > .block-quote-alt-section cite,
+.entry-content > .testimonial-service cite {
+  display: block;
+  margin-top: 0.5rem;
+  font-family: "Figtree", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: rgba(66, 64, 66, 0.7);
+}
+.entry-content > .block-quote-section cite a,
+.entry-content > .block-quote-alt-section cite a,
+.entry-content > .testimonial-service cite a {
+  color: inherit;
+}
+.entry-content > .testimonial-service .container-fluid,
+.entry-content > .testimonial-service .container {
+  padding: 0;
+  max-width: none;
+}
+.entry-content > .takeaway-block-section,
+.entry-content > .pro-tip-block-section {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.entry-content > .takeaway-block-section .col-inner,
+.entry-content > .pro-tip-block-section .col-inner {
+  padding: 1.5rem 1.75rem;
+  background-color: #F2ECE5;
+  border-top: 4px solid #F68633;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+@media screen and (min-width: 768px) {
+  .entry-content > .takeaway-block-section .col-inner,
+  .entry-content > .pro-tip-block-section .col-inner {
+    padding: 1.75rem 2.25rem;
+  }
+}
+.entry-content > .takeaway-block-section h4,
+.entry-content > .pro-tip-block-section h4 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.3rem;
+  letter-spacing: 0.0625rem;
+  text-transform: uppercase;
+  color: #DC2035;
+}
+@media screen and (min-width: 768px) {
+  .entry-content > .takeaway-block-section h4,
+  .entry-content > .pro-tip-block-section h4 {
+    font-size: 1.175rem;
+  }
+}
+.entry-content > .takeaway-block-section .lead,
+.entry-content > .takeaway-block-section p,
+.entry-content > .pro-tip-block-section .lead,
+.entry-content > .pro-tip-block-section p {
+  margin-bottom: 0;
+}
+.entry-content > .takeaway-block-section a,
+.entry-content > .pro-tip-block-section a {
+  display: inline-block;
+  margin-top: 1rem;
+  color: #DC2035;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+}
+.entry-content > .pro-tip-block-section .pro-tip-block-icon {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 1.375rem;
+  color: #DC2035;
+}
+.entry-content > .img-container,
+.entry-content > .medium-image-section {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+.entry-content > .img-container img,
+.entry-content > .medium-image-section img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.entry-content > .img-container .small-image,
+.entry-content > .medium-image-section .small-image {
+  max-width: 400px;
+}
+.entry-content > .img-container .medium-image,
+.entry-content > .medium-image-section .medium-image {
+  max-width: 640px;
+}
+.entry-content > .img-container .image-caption,
+.entry-content > .medium-image-section .image-caption {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+  color: rgba(66, 64, 66, 0.7);
+}
+.entry-content > .img-container.float-left::after,
+.entry-content > .img-container.float-right::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+.entry-content > .img-container.float-left img,
+.entry-content > .img-container.float-right img {
+  margin-bottom: 1rem;
+}
+@media screen and (min-width: 768px) {
+  .entry-content > .img-container.float-left img,
+  .entry-content > .img-container.float-right img {
+    max-width: 45%;
+    margin-bottom: 1rem;
+  }
+}
+@media screen and (min-width: 768px) {
+  .entry-content > .img-container.float-left img {
+    float: left;
+    margin-right: 2rem;
+  }
+}
+@media screen and (min-width: 768px) {
+  .entry-content > .img-container.float-right img {
+    float: right;
+    margin-left: 2rem;
+  }
+}
+.entry-content > .blog-bullet-list-section,
+.entry-content > .blog-flexible-bullet-list-section {
+  margin-bottom: 1.25rem;
+}
+.entry-content > .blog-bullet-list-section > ul,
+.entry-content > .blog-bullet-list-section > ol,
+.entry-content > .blog-flexible-bullet-list-section > ul,
+.entry-content > .blog-flexible-bullet-list-section > ol {
+  margin: 0;
+  padding: 0 0 0 1.25rem;
+}
+.entry-content > .blog-bullet-list-section li,
+.entry-content > .blog-flexible-bullet-list-section li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.35rem;
+}
+.entry-content > .blog-bullet-list-section ol ol,
+.entry-content > .blog-flexible-bullet-list-section ol ol {
+  margin: 0.5rem 0 0.5rem 1.25rem;
+  list-style: lower-alpha;
+}
+.entry-content > .blog-bullet-list-section > ul {
+  list-style: none;
+  padding-left: 0;
+}
+.entry-content > .blog-bullet-list-section .list-item-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-left: 0;
+}
+.entry-content > .blog-bullet-list-section .bullet-icon {
+  color: #DC2035;
+  line-height: inherit;
+}
+.entry-content > .blog-flexible-bullet-list-section > ol {
+  list-style: decimal;
+}
+.entry-content > .blog-flexible-bullet-list-section > ol > li::marker {
+  color: #DC2035;
+  font-weight: 700;
+  font-family: "Poppins", sans-serif;
+}
+.entry-content > .blog-flexible-bullet-list-section > ol:has(.main-bullet-item-wrap.plain) {
+  list-style: disc;
+}
+.entry-content > .blog-flexible-bullet-list-section > ol:has(.main-bullet-item-wrap.plain) > li::marker {
+  color: #424042;
+}
+.entry-content > .wp-block-buttons:has(.is-style-solid-red-arrow) {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+.entry-content .wp-block-button.is-style-solid-red-arrow .wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid #DC2035;
+  border-radius: 50px;
+  color: #DC2035;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  line-height: 1.4rem;
+  letter-spacing: 0.32px;
+  padding: 10px 20px 10px 26px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: none;
+  text-transform: uppercase;
+}
+@media screen and (min-width: 768px) {
+  .entry-content .wp-block-button.is-style-solid-red-arrow .wp-block-button__link {
+    line-height: 1.4625rem;
+    font-size: 1.065rem;
+    letter-spacing: 0.34px;
+    padding: 15px 28px 15px 35px;
+    gap: 10px;
+  }
+}
+.entry-content .wp-block-button.is-style-solid-red-arrow .wp-block-button__link::after {
+  content: "\f061";
+  font: var(--fa-font-light);
+  font-size: 16px;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+.entry-content .wp-block-button.is-style-solid-red-arrow .wp-block-button__link:hover {
+  color: #DC2035;
+  background: transparent;
+}
+.entry-content .wp-block-button.is-style-solid-red-arrow .wp-block-button__link:hover::after {
+  transform: rotate(45deg);
+}
+
 .blob-decoration {
   position: absolute;
   z-index: -1;

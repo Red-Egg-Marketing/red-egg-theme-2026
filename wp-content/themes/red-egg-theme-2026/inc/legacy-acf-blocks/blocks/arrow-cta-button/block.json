@@ -1,0 +1,20 @@
+{
+    "name": "acf/arrow-cta-button",
+    "title": "Red Egg Arrow CTA Button (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "arrow",
+        "cta",
+        "button"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "arrow-cta-button.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}

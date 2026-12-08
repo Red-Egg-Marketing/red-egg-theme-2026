@@ -1,0 +1,19 @@
+{
+    "name": "acf/block-quote-alt",
+    "title": "Block Quote Alt (deprecated)",
+    "description": "",
+    "category": "formatting",
+    "icon": "admin-comments",
+    "keywords": [
+        "quote",
+        "alt"
+    ],
+    "acf": {
+        "mode": "preview",
+        "renderTemplate": "block-quote-alt.php"
+    },
+    "align": "full",
+    "supports": {
+        "inserter": false
+    }
+}
