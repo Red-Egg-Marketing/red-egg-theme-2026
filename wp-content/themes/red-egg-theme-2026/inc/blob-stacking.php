@@ -73,6 +73,13 @@ function red_egg_blob_stacking_mark( $content ) {
         }
     }
 
+    // Skipped blocks (sticky nav) keep their own stacking and are
+    // stepped over, so the block beyond them is protected instead
+    $skip = red_egg_blob_stacking_skip();
+    $real = array_values( array_filter( $real, function ( $i ) use ( $blocks, $skip ) {
+        return ! in_array( $blocks[ $i ]['blockName'], $skip, true );
+    } ) );
+
     $roles = [];
     foreach ( $real as $pos => $i ) {
         if ( ! red_egg_block_has_blob( $blocks[ $i ] ) ) {
@@ -98,11 +105,7 @@ function red_egg_blob_stacking_mark( $content ) {
         return $content;
     }
 
-    $skip = red_egg_blob_stacking_skip();
     foreach ( $roles as $i => $role ) {
-        if ( in_array( $blocks[ $i ]['blockName'], $skip, true ) ) {
-            continue;
-        }
         $blocks[ $i ]['attrs']['redEggStack'] = $role;
     }
 
