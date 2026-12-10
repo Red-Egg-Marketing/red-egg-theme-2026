@@ -16,6 +16,19 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/**
+ * The CSS Classes typed into a menu item (Appearance → Menus), without the
+ * ones WordPress adds itself (menu-item-type-*, current-menu-item…), so the
+ * walkers' own markup stays as it is. e.g. "redegg-ask-icon" from Red Egg Ask.
+ *
+ * @param object $item Menu item.
+ * @return string Space-led class list, or ''.
+ */
+function red_egg_menu_item_custom_classes( $item ) {
+    $classes = array_filter( (array) get_post_meta( $item->ID, '_menu_item_classes', true ) );
+    return $classes ? ' ' . implode( ' ', array_map( 'sanitize_html_class', $classes ) ) : '';
+}
+
 class Red_Egg_Mega_Walker extends Walker_Nav_Menu {
 
     /**
@@ -36,7 +49,7 @@ class Red_Egg_Mega_Walker extends Walker_Nav_Menu {
         if ( 0 === $depth ) {
             $this->top_item   = $item;
             $has_children     = in_array( 'menu-item-has-children', (array) $item->classes, true );
-            $classes          = 'menu-item' . ( $has_children ? ' menu-item-has-children mega-parent' : '' );
+            $classes          = 'menu-item' . ( $has_children ? ' menu-item-has-children mega-parent' : '' ) . red_egg_menu_item_custom_classes( $item );
 
             $output .= '<li class="' . esc_attr( $classes ) . '">';
 
@@ -155,7 +168,7 @@ class Red_Egg_Mobile_Walker extends Walker_Nav_Menu {
 		$has_children = in_array( 'menu-item-has-children', (array) $item->classes, true );
 
 		if ( 0 === $depth ) {
-			$classes = 'mobile-nav__item' . ( $has_children ? ' has-children' : '' );
+			$classes = 'mobile-nav__item' . ( $has_children ? ' has-children' : '' ) . red_egg_menu_item_custom_classes( $item );
 			$output .= '<li class="' . esc_attr( $classes ) . '">';
 			$output .= '<a class="mobile-nav__link" href="' . $url . '">' . $title . '</a>';
 			if ( $has_children ) {
