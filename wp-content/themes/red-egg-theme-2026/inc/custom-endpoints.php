@@ -97,6 +97,29 @@ function red_egg_return_post_objects( $post_types ) {
 
 
 // ============================================
+//  Helper: The card fields of a post, for the
+//  listing endpoints (filters, sliders).
+//
+//  Only what the blocks read. The whole WP_Post
+//  was 90%+ post_content nobody used, and it
+//  put protected posts' passwords in a public
+//  response.
+// ============================================
+
+function red_egg_card_post( $post ) {
+	return [
+		'ID'           => $post->ID,
+		'post_title'   => $post->post_title,
+		'post_excerpt' => $post->post_excerpt,
+		'link'         => isset( $post->link ) ? $post->link : get_permalink( $post->ID ),
+		'label'        => isset( $post->label ) ? $post->label : '',
+		'media_url'    => isset( $post->media_url ) ? $post->media_url : false,
+		'taxonomies'   => isset( $post->taxonomies ) ? $post->taxonomies : [],
+	];
+}
+
+
+// ============================================
 //  Helper: Build post + taxonomy data array
 // ============================================
 
@@ -151,7 +174,7 @@ function red_egg_build_post_tax_array( $posts, $tax, $post_types = [] ) {
 				}
 			}
 
-			$post_array['resources'][] = $post;
+			$post_array['resources'][] = red_egg_card_post( $post );
 		}
 
 		return [ $post_array, $tax_array, $post_types ];
@@ -794,7 +817,7 @@ function red_egg_return_filter_posts( $data ) {
 				}
 			}
 
-			$post_array['resources'][] = $post;
+			$post_array['resources'][] = red_egg_card_post( $post );
 		}
 
 		wp_reset_postdata();
