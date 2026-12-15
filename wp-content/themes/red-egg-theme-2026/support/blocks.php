@@ -90,25 +90,12 @@ add_action( 'enqueue_block_editor_assets', 'red_egg_enqueue_block_editor_assets'
 // ============================================
 //  Frontend Assets for Dynamic Blocks
 // ============================================
-
-function red_egg_enqueue_block_frontend_assets() {
-    // Only load frontend scripts if the blocks are present on the page
-    if ( ! is_admin() ) {
-        $main_js = get_template_directory() . '/support/assets/js/main.js';
-
-        wp_enqueue_script(
-            'red-egg-frontend-blocks',
-            get_template_directory_uri() . '/support/assets/js/main.js',
-            [
-                'wp-element',
-                'wp-api-request',
-            ],
-            file_exists( $main_js ) ? filemtime( $main_js ) : false,
-            true
-        );
-    }
-}
-add_action( 'wp_enqueue_scripts', 'red_egg_enqueue_block_frontend_assets' );
+//
+// The block frontends are bundled into main.js, which red_egg_theme_scripts()
+// in functions.php enqueues as 'red-egg-main-js' (with wp-element and
+// wp-api-request in its deps). Don't enqueue it again here under a second
+// handle: WordPress would print the same file twice and the bundle would run
+// twice.
 
 
 // ============================================

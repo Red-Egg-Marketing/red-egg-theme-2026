@@ -236,11 +236,12 @@ function red_egg_theme_scripts() {
         true
     );
 
-    // Frontend JS (compiled from support/front-end.js)
+    // Frontend JS (compiled from support/front-end.js). wp-element and
+    // wp-api-request are for the dynamic block frontends bundled in it.
     wp_enqueue_script(
         'red-egg-main-js',
         get_template_directory_uri() . '/support/assets/js/main.js',
-        [ 'swiper-js', 'gsap-core', 'gsap-morphsvg', 'gsap-scrolltrigger', 'swup-js', 'swup-body-class', 'swup-scroll', 'swup-head', 'glightbox-js' ],
+        [ 'swiper-js', 'gsap-core', 'gsap-morphsvg', 'gsap-scrolltrigger', 'swup-js', 'swup-body-class', 'swup-scroll', 'swup-head', 'glightbox-js', 'wp-element', 'wp-api-request' ],
         file_exists( $main_js ) ? filemtime( $main_js ) : false,
         true
     );
