@@ -2539,7 +2539,7 @@ html.re-anim .has-reveal--reveal-up {
 .is-root-container > ul.wp-block-list,
 .is-root-container > ol.wp-block-list {
   margin: 0 auto 1.25rem;
-  padding: 0 0 0 1.25rem;
+  padding: 0 0 0 3rem;
 }
 .site-content > ul li,
 .site-content > ol li,
